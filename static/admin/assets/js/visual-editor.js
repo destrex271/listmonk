@@ -90,8 +90,22 @@ function visualEditorFrame() {
     data: {},
     onChange: (data, body) => {
       // Fix quotes in Go {{ templating }} that email-builder HTML-escapes.
-      body = body.replace(/\{\{[^}]*\}\}/g, (m) => m.replace(/&quot;/g, '"'));
-      parent.postMessage({ type: 'visualeditor.change', source: JSON.stringify(data), body }, '*');
+      let tpl = body.replace(/\{\{[^}]*\}\}/g, (m) => m.replace(/&quot;/g, '"'));
+
+      // Move any <style> blocks from the body into the <head>. Email clients
+      // like Gmail strip <style> tags from the body, so inline responsive
+      // rules in Html blocks (media queries etc.) only work when hoisted
+      // into the head.
+      const styles = [];
+      tpl = tpl.replace(/<style(?:\s[^>]*)?>[\s\S]*?<\/style>/gi, (match) => {
+        styles.push(match);
+        return '';
+      });
+      if (styles.length > 0) {
+        tpl = tpl.replace('</head>', `${styles.join('\n')}\n  </head>`);
+      }
+
+      parent.postMessage({ type: 'visualeditor.change', source: JSON.stringify(data), body: tpl }, '*');
     },
   });
 
