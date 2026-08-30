@@ -411,6 +411,16 @@ func (c *Core) GetCampaignAnalyticsCounts(campIDs []int, typ, fromDate, toDate, 
 	return c.getAnalyticsCounts(stmt, campIDs, fromDate, toDate, interval)
 }
 
+func (c *Core) GetCampaignIndividualViews(campIDs []int, fromDate, toDate string) ([]models.CampaignIndividualViews, error) {
+    out := []models.CampaignIndividualViews{}
+    if err := c.q.GetCampaignIndividualViews.Select(&out); err != nil{
+        c.log.Printf("error fetching campaign: %v", err)
+        return nil, echo.NewHTTPError(http.StatusInternalServerError,
+            c.i18n.Ts("globals.messages.errorFetching", "name", "{globals.terms.analytics}", "error", pqErrMsg(err)))
+    }
+    return out, nil
+}
+
 // GetCampaignAnalyticsLinks returns link click analytics for the given campaign IDs.
 func (c *Core) GetCampaignAnalyticsLinks(ids []int, fromDate, toDate string) ([]models.CampaignAnalyticsLink, error) {
 	return c.getAnalyticsLinks(c.q.GetCampaignLinkCounts, ids, fromDate, toDate)

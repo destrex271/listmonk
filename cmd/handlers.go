@@ -141,7 +141,6 @@ func initHTTPHandlers(e *echo.Echo, a *App) {
 			})
 		)
 
-		g.POST("/api/subscribers/switch_list", a.handleAddAndRmList)
 		// API endpoints.
 		g.GET("/api/health", a.HealthCheck)
 		g.GET("/api/config", a.GetServerConfig)
@@ -158,6 +157,8 @@ func initHTTPHandlers(e *echo.Echo, a *App) {
 		g.GET("/api/logs", pm(a.GetLogs, auth.PermSettingsGet))
 		g.GET("/api/events", pm(a.EventStream, auth.PermSettingsGet))
 		g.GET("/api/about", a.GetAboutInfo)
+
+		g.POST("/api/subscribers/switch_list", pm(a.handleAddAndRmList, auth.PermSubscribersManage))
 
 		g.GET("/api/subscribers", pm(a.QuerySubscribers, auth.PermSubscribersGetAll, auth.PermSubscribersGet))
 		g.GET("/api/subscribers/:id", pm(hasID(a.GetSubscriber), auth.PermSubscribersGetAll, auth.PermSubscribersGet))
@@ -208,6 +209,9 @@ func initHTTPHandlers(e *echo.Echo, a *App) {
 		g.GET("/api/campaigns", pm(a.GetCampaigns, auth.PermCampaignsGetAll, auth.PermCampaignsGet))
 		g.GET("/api/campaigns/running/stats", pm(a.GetRunningCampaignStats, auth.PermCampaignsGetAll, auth.PermCampaignsGet))
 		g.GET("/api/campaigns/:id", pm(hasID(a.GetCampaign), auth.PermCampaignsGetAll, auth.PermCampaignsGet))
+		g.GET("/api/campaigns/analytics/individual_views", pm(handleGetCampaignIndividualViews, auth.PermCampaignsGetAnalytics))
+		g.GET("/api/campaigns/analytics/individual_clicks", pm(handleGetCampaignIndividualLinkClicks, auth.PermCampaignsGetAnalytics))
+		g.GET("/api/campaigns/analytics/get_individual_clicks_data", pm(handleGetCampaignIndividualLinkClicksUsers, auth.PermCampaignsGetAnalytics))
 		g.GET("/api/campaigns/analytics/:type", pm(a.GetCampaignViewAnalytics, auth.PermCampaignsGetAnalytics))
 		g.GET("/api/campaigns/:id/preview", pm(hasID(a.PreviewCampaign), auth.PermCampaignsGetAll, auth.PermCampaignsGet))
 		g.POST("/api/campaigns/:id/preview/archive", pm(hasID(a.PreviewCampaignArchive), auth.PermCampaignsGetAll, auth.PermCampaignsGet))

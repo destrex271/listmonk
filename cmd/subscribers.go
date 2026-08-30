@@ -580,7 +580,7 @@ func (a *App) CreateSubscriber(c *echo.Context) error {
 	return c.JSON(http.StatusOK, okResp{sub})
 }
 
-func (app *App) handleAddAndRmList(c echo.Context) error {
+func (app *App) handleAddAndRmList(c *echo.Context) error {
 	var (
 		user = auth.GetUser(c)
 	)
