@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -746,6 +746,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#maintaining-translation-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Maintaining translation keys
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Maintaining translation keys">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dates-and-counts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dates and counts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -854,6 +882,8 @@
   
     
     
+      
+        
       
         
       
@@ -1200,6 +1230,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apis/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1506,6 +1564,34 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#maintaining-translation-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Maintaining translation keys
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Maintaining translation keys">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dates-and-counts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dates and counts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1547,7 +1633,7 @@
 <h3 id="using-the-basic-editor">Using the basic editor<a class="headerlink" href="#using-the-basic-editor" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Visit <a href="https://listmonk.app/i18n">https://listmonk.app/i18n</a></li>
-<li>Click on <code>Createa new language</code>, or to make changes to an existing language, use <code>Load language</code>.</li>
+<li>Click on <code>Create a new language</code>, or to make changes to an existing language, use <code>Load language</code>.</li>
 <li>Translate the text in the text fields on the UI.</li>
 <li>Once done, use the <code>Download raw JSON</code> to download the language file.</li>
 <li>Send a pull request to add the file to the <a href="https://github.com/knadh/listmonk/tree/master/i18n">i18n directory on the GitHub repo</a>. </li>
@@ -1560,6 +1646,12 @@
 <li>Translate the text in the input fields on the UI. You can use the filters to see only the necessary translations.</li>
 <li>Once you're done, push the changes from the UI and click on "Open a pull request." This will take you to GitHub, where you can write a PR message.</li>
 </ul>
+<h2 id="maintaining-translation-keys">Maintaining translation keys<a class="headerlink" href="#maintaining-translation-keys" title="Permanent link">&para;</a></h2>
+<p>Use <code>globals.fields</code> for reusable field labels and <code>globals.terms</code> for shared nouns. Generic actions and messages belong in <code>globals.buttons</code> and <code>globals.messages</code>.</p>
+<p>Run <code>python3 scripts/check-i18n.py</code> to audit the codebase for i18n key parity.</p>
+<h3 id="dates-and-counts">Dates and counts<a class="headerlink" href="#dates-and-counts" title="Permanent link">&para;</a></h3>
+<p>The metadata keys <code>_.date_long</code> and <code>_.date_short</code> use Go time layouts, such as <code>02 January 2006</code> and <code>Mon 02 Jan 2006</code>. <strong>DO NOT</strong> translate 'Mon', 'January' etc. and only reorder them in the string to suit the locale.</p>
+<p><code>dates.months</code> and <code>dates.monthsShort</code> contain 12 <code>|</code> separated names starting with January. <code>dates.weekdays</code> and <code>dates.weekdaysShort</code> contain seven <code>|</code> separated names starting with Sunday. Translate the names while preserving their order.</p>
 
 
 
@@ -1613,10 +1705,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.indexes", "navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.indexes", "navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

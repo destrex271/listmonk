@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -777,6 +777,8 @@
       
         
       
+        
+      
     
     
     
@@ -1102,6 +1104,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apis/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1357,19 +1387,11 @@
 
 
 <h1 id="archives">Archives<a class="headerlink" href="#archives" title="Permanent link">&para;</a></h1>
-<p>A global public archive is maintained on the public web interface. It can be
-enabled under Settings -&gt; Settings -&gt; General -&gt; Enable public mailing list
-archive.</p>
-<p>To make a campaign available in the public archive (provided it has been
-enabled in the settings as described above), enable the option
-'Publish to public archive' under Campaigns -&gt; Create new -&gt; Archive.</p>
-<p>When using template variables that depend on subscriber data (such as any
-template variable referencing <code>.Subscriber</code>), such data must be supplied
-as 'Campaign metadata', which is a JSON object that will be used in place
-of <code>.Subscriber</code> when rendering the archive template and content.</p>
-<p>When individual subscriber tracking is enabled, TrackLink requires that a UUID
-of an existing user is provided as part of the campaign metadata. Any clicks on
-a TrackLink from the archived campaign will be counted towards that subscriber.</p>
+<p>A global public archive is maintained on the public web interface. It can be enabled under Settings -&gt; Settings -&gt; General -&gt; Enable public mailing list archive.</p>
+<p>To make a campaign available in the public archive (provided it has been enabled in the settings as described above), enable the option 'Publish to public archive' under Campaigns -&gt; Archive.</p>
+<p>The global archive RSS feed is available at <code>/archive.xml</code>. Each public list also has its own archive at <code>/archive/list/&lt;list-uuid&gt;</code> and RSS feed at <code>/archive/list/&lt;list-uuid&gt;.xml</code>.</p>
+<p>When using template variables that depend on subscriber data (such as any template variable referencing <code>.Subscriber</code>), such data must be supplied as 'Campaign metadata', which is a JSON object that will be used in place of <code>.Subscriber</code> when rendering the archive template and content.</p>
+<p>When individual subscriber tracking is enabled, TrackLink requires that a UUID of an existing user is provided as part of the campaign metadata. Any clicks on a TrackLink from the archived campaign will be counted towards that subscriber.</p>
 <p>As an example:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"UUID"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5a837423-a186-5623-9a87-82691cbe3631"</span><span class="p">,</span>
@@ -1432,10 +1454,10 @@ a TrackLink from the archived campaign will be counted towards that subscriber.<
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.indexes", "navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.indexes", "navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

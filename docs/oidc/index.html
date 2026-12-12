@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -918,10 +918,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-create-an-client-in-project" class="md-nav__link">
+  <a href="#2-create-a-client-in-the-project" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Create an client in project.
+        2. Create a client in the project.
       
     </span>
   </a>
@@ -973,6 +973,8 @@
   
     
     
+      
+        
       
         
       
@@ -1306,6 +1308,34 @@
     
   
     Bounces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apis/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP
   
 
     
@@ -1715,10 +1745,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-create-an-client-in-project" class="md-nav__link">
+  <a href="#2-create-a-client-in-the-project" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Create an client in project.
+        2. Create a client in the project.
       
     </span>
   </a>
@@ -1765,8 +1795,9 @@
 
 <h2 id="oidc-single-sign-on">OIDC Single Sign On<a class="headerlink" href="#oidc-single-sign-on" title="Permanent link">&para;</a></h2>
 <p>Listmonk supports single sign-on with OIDC (OpenID Connect). Any standards compliant OIDC provider can be configured in Settings -&gt; Security -&gt; OIDC</p>
+<p>Enable <strong>OIDC RP-initiated logout</strong> in Settings → Security to redirect to the provider's logout endpoint when logging out of an OIDC session, if the provider supports OIDC logout. This option is disabled by default. Register <code>https://listmonk.yoursite.com/admin/login</code> (including any configured root URL path) as an allowed post-logout redirect URI with the provider.</p>
 <h3 id="user-auto-creation">User auto-creation<a class="headerlink" href="#user-auto-creation" title="Permanent link">&para;</a></h3>
-<p>If <code>Settings -&gt; Security -&gt; OIDC -&gt; Auto-create users</code> is turned on, when users login via OIDC, an account is auto-created if an existing account is not found (based on the OIDC e-mail ID).</p>
+<p>If <code>Settings -&gt; Security -&gt; OIDC -&gt; Auto-create users</code> is turned on, when users login via OIDC, an account is auto-created if an existing account is not found (based on the OIDC e-mail ID). If role mapping is enabled, newly created users (on first OIDC login) can be auto-assigned roles mapped to OIDC claims.</p>
 <h1 id="tutorials">Tutorials<a class="headerlink" href="#tutorials" title="Permanent link">&para;</a></h1>
 <p>Tutorials for configuring listmonk SSO with popular OIDC providers.</p>
 <h2 id="keycloak">Keycloak<a class="headerlink" href="#keycloak" title="Permanent link">&para;</a></h2>
@@ -1862,8 +1893,8 @@
 </ul>
 </li>
 </ul>
-<p>After creating the project, goto <strong>Clients</strong>.</p>
-<h3 id="2-create-an-client-in-project">2. Create an client in project.<a class="headerlink" href="#2-create-an-client-in-project" title="Permanent link">&para;</a></h3>
+<p>After creating the project, go to <strong>Clients</strong>.</p>
+<h3 id="2-create-a-client-in-the-project">2. Create a client in the project.<a class="headerlink" href="#2-create-a-client-in-the-project" title="Permanent link">&para;</a></h3>
 <p>Create a new client and configure it.</p>
 <ul>
 <li><strong>Application Settings</strong>:<ul>
@@ -1939,10 +1970,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.indexes", "navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.indexes", "navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

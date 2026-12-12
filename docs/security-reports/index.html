@@ -17,7 +17,7 @@
       
       
       <link rel="icon" href="../images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -25,10 +25,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -763,6 +763,8 @@
       
         
       
+        
+      
     
     
     
@@ -1075,6 +1077,34 @@
     
   
     Bounces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apis/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP
   
 
     
@@ -1402,6 +1432,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#privileged-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privileged permissions
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1508,6 +1549,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#privileged-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Privileged permissions
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1532,20 +1584,22 @@
 <p>The below listed scenarios are either not security vulnerabilities or are of acceptable risk. They keep getting reported unfortunately. Please refrain from doing so.</p>
 <h3 id="sql-injection-via-subscriber-query">SQL injection via subscriber query<a class="headerlink" href="#sql-injection-via-subscriber-query" title="Permanent link">&para;</a></h3>
 <p>The subscribers UI (and APIs) support issuing of arbitrary SQL expressions via a <code>query</code> parameter. While listmonk ensures that the queries are executed as readonly and has basic checks for target tables to prevent accidental side-effects, it is not really possible to prevent arbitrary Turing-complete SQL expressions from calling various Postgres functions. Postgres itself does not offer an easy way to allow/disallow specific functions.</p>
-<p>That's why this feature is behind a special permission <code>subscribers:sql_query</code> and its risks are <a href="__https://listmonk.app/docs/roles-and-permissions/#user-roles__">clearly documented</a>. In a multi-user scenario, it is up to an admin to allow this permission to trusted users.</p>
+<p>That's why this feature is behind a special permission <code>subscribers:sql_query</code> and its risks are <a href="https://listmonk.app/docs/roles-and-permissions/#user-roles">clearly documented</a>. In a multi-user scenario, it is up to an admin to allow this permission to trusted users.</p>
 <h3 id="stored-xss-via-svg">Stored XSS via SVG<a class="headerlink" href="#stored-xss-via-svg" title="Permanent link">&para;</a></h3>
 <p>In addition to images, listmonk allows uploading of arbitrary file types, .html, .js, .svg, .* and does not transform or modify the files. That means, it is possible to have <code>&lt;script&gt;</code>s and other arbitrary content inside HTML and SVG files. It is not possible for listmonk to have special checks or transformations for various file types, and many environments legitimately want SVGs and other filetypes to be uploaded.</p>
 <p>In a multi-user scenario, it is possible for an admin to decide what file types to allow (Admin -&gt; Settings -&gt; Media). In an environment where SVG (or any other type) is considered risky, they can simply be disallowed from being uploaded.</p>
 <h3 id="stored-xss-in-campaign-html">Stored XSS in campaign HTML<a class="headerlink" href="#stored-xss-in-campaign-html" title="Permanent link">&para;</a></h3>
 <p>listmonk is a full-fledged HTML content management system (similar to WordPress). It allows campaign messages to have arbitrary HTML, including <code>&lt;script&gt;</code>s, which is a legitimate use case in many environments. While campaign previews within the admin are iframe-sandboxed, when a campaign is published as a webpage (archive view), it will obviously execute whatever <code>&lt;script&gt;</code> it has. This is expected of a content management and publishing system. In a multi-user scenario, it is up to the admin to give appropriate permissions to trusted users if they deem this undesirable.</p>
 <h3 id="redosdos-in-templating">ReDoS/DoS in templating<a class="headerlink" href="#redosdos-in-templating" title="Permanent link">&para;</a></h3>
-<p>listmonk is a full-fledged HTML content management system (similar to WordPress) which provides the full power of the Go templating language in addition to bundling <a href="__https://masterminds.github.io/sprig/__">Sprig functions</a>. This allows executing Turing-complete code within templates where it is possible to write code that does loop-within-loop or memory-allocation code that runs within loops that could cause a DoS. There is no way to prevent this. In a multi-user scenario, it is up to the admin to give appropriate permissions to trusted users if they deem this undesirable.</p>
+<p>listmonk is a full-fledged HTML content management system (similar to WordPress) which provides the full power of the Go templating language in addition to bundling <a href="https://masterminds.github.io/sprig/">Sprig functions</a>. This allows executing Turing-complete code within templates where it is possible to write code that does loop-within-loop or memory-allocation code that runs within loops that could cause a DoS. There is no way to prevent this. In a multi-user scenario, it is up to the admin to give appropriate permissions to trusted users if they deem this undesirable.</p>
 <h3 id="csv-formula-injection">CSV formula injection<a class="headerlink" href="#csv-formula-injection" title="Permanent link">&para;</a></h3>
 <p>From <a href="https://owasp.org/www-community/attacks/CSV_Injection">OWASP</a>:</p>
 <blockquote>
 <p>This attack is difficult to mitigate, and explicitly disallowed from quite a few bug bounty programs.</p>
 </blockquote>
-<p>CSV formula injection in subscriber export is not accepted as as security issue on listmonk. The formula characters (=, | etc.) are "unwanted" only from a CSV export + Windows + old Excel perspective. A generic, cross-platform tool like listmonk shouldn't impose arbitrary restrictions universally. There may be legitimate usecases where a subscriber name has to be begin with "=" (a subscriber doesn't have to be a human).</p>
+<p>CSV formula injection in subscriber export is not accepted as a security issue on listmonk. The formula characters (=, | etc.) are "unwanted" only from a CSV export + Windows + old Excel perspective. A generic, cross-platform tool like listmonk shouldn't impose arbitrary restrictions universally. There may be legitimate usecases where a subscriber name has to begin with "=" (a subscriber doesn't have to be a human).</p>
+<h3 id="privileged-permissions">Privileged permissions<a class="headerlink" href="#privileged-permissions" title="Permanent link">&para;</a></h3>
+<p>Certain permissions such as <code>users:manage</code>, <code>subscribers:sql_query</code> etc. give super-admin powers to inspect and change the administrative state of the system. They are <a href="https://listmonk.app/docs/roles-and-permissions/">documented</a> on the website and the permissions UI also shows warnings. They are only meant for super admins.</p>
 
 
 
@@ -1599,10 +1653,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.indexes", "navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.indexes", "navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

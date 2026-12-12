@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -958,6 +958,8 @@
       
         
       
+        
+      
     
     
     
@@ -1270,6 +1272,34 @@
     
   
     Bounces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apis/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP
   
 
     
@@ -1691,20 +1721,21 @@
 
 <h1 id="templating">Templating<a class="headerlink" href="#templating" title="Permanent link">&para;</a></h1>
 <p>A template is a re-usable HTML design that can be used across campaigns and transactional messages. Most commonly, templates have standard header and footer areas with logos and branding elements, where campaign content is inserted in the middle.</p>
-<p>listmonk supports <a href="https://pkg.go.dev/text/template">Go template</a> expressions that lets you create powerful, dynamic HTML templates. It also integrates 100+ useful <a href="https://masterminds.github.io/sprig/">Sprig template functions</a>.</p>
+<p>listmonk supports <a href="https://pkg.go.dev/text/template">Go template</a> expressions that let you create powerful, dynamic HTML templates. It also integrates 100+ useful <a href="https://masterminds.github.io/sprig/">Sprig template functions</a>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Sprig template functions are powerful and Turing-complete, allowing programming of complex behaviour in templates. This means that it is also possible to program undesired behaviour, such as overloading memory on the host by concatenating large strings in a loop. Ensure that templating (campaigns, templates) permissions are given only to trusted users.</p>
 </div>
 <h2 id="campaign-templates">Campaign templates<a class="headerlink" href="#campaign-templates" title="Permanent link">&para;</a></h2>
-<p>Campaign templates are used in an e-mail campaigns. These template are created and managed on the UI under <code>Campaigns -&gt; Templates</code>, and are selected when creating new campaigns.</p>
+<p>Campaign templates are used in e-mail campaigns. These templates are created and managed on the UI under <code>Campaigns -&gt; Templates</code>, and are selected when creating new campaigns.</p>
 <h2 id="transactional-templates">Transactional templates<a class="headerlink" href="#transactional-templates" title="Permanent link">&para;</a></h2>
-<p>Transactional templates are used for sending arbitrary transactional messages using the transactional API. These template are created and managed on the UI under <code>Campaigns -&gt; Templates</code>.</p>
+<p>Transactional templates are used for sending arbitrary transactional messages using the transactional API. These templates are created and managed on the UI under <code>Campaigns -&gt; Templates</code>.</p>
 <h2 id="template-expressions">Template expressions<a class="headerlink" href="#template-expressions" title="Permanent link">&para;</a></h2>
 <p>There are several template functions and expressions that can be used in campaign and template bodies. They are written in the form <code>{{ .Subscriber.Email }}</code>, that is, an expression between double curly braces <code>{{</code> and <code>}}</code>. Template expressions are supported in:</p>
 <ul>
 <li>Campaign body and alt body</li>
 <li>Campaign subject</li>
+<li>Campaign From address (for example, <code>{{ .Subscriber.Attribs.sender_name }} &lt;newsletter@example.com&gt;</code>)</li>
 <li>Campaign headers</li>
 <li>Transactional message body and alt body</li>
 <li>Transactional message subject</li>
@@ -1809,12 +1840,16 @@
 <td>Inserts a single tracking pixel. Should only be used once, ideally in the template footer.</td>
 </tr>
 <tr>
+<td><code>{{ IsPreview }}</code></td>
+<td>Returns <code>true</code> when previewing a campaign or template in the editor, and <code>false</code> otherwise.</td>
+</tr>
+<tr>
 <td><code>{{ UnsubscribeURL }}</code></td>
 <td>Unsubscription and Manage preferences URL. Ideal for use in the template footer.</td>
 </tr>
 <tr>
-<td><code>{{ UnsubscribeURL }}?manage=true</code></td>
-<td>Direct URL to Manage Preferences page.</td>
+<td><code>{{ ManageURL }}</code></td>
+<td>URL to request a link to manage preferences and data, which is e-mailed to the subscriber and expires in an hour.</td>
 </tr>
 <tr>
 <td><code>{{ MessageURL }}</code></td>
@@ -1822,7 +1857,7 @@
 </tr>
 <tr>
 <td><code>{{ OptinURL }}</code></td>
-<td>URL to the double opt-in confirmation page.</td>
+<td>URL to the double opt-in confirmation page. With signed links enabled, tied to the campaign's target lists; empty without target lists.</td>
 </tr>
 <tr>
 <td><code>{{ Safe "&lt;!-- comment --&gt;" }}</code></td>
@@ -2041,10 +2076,10 @@ Here is a link for you to click that will be tracked.
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.indexes", "navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.indexes", "navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
