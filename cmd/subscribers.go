@@ -581,10 +581,6 @@ func (a *App) CreateSubscriber(c *echo.Context) error {
 }
 
 func (app *App) handleAddAndRmList(c *echo.Context) error {
-	var (
-		user = auth.GetUser(c)
-	)
-
 	var requestBody struct {
 		Email string `json:"email"`
 		List1 []int  `json:"lista"`
@@ -593,8 +589,6 @@ func (app *App) handleAddAndRmList(c *echo.Context) error {
 	if err := c.Bind(&requestBody); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, "Invalid request body")
 	}
-
-	fmt.Println(user, requestBody.List1)
 
 	subscriber, err := app.core.GetSubscribersByEmail([]string{requestBody.Email})
 	if err != nil {
